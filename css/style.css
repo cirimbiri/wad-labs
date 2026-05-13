@@ -1,24 +1,280 @@
-/*an external css file*/
-#features{
-    background-color: beige;
+/* ============================================================
+--col-bg-deep: #0b1e2d Deep ocean/night sky (darkest bg)
+--col-bg-mid: #112233 Mid-tone navy (card backgrounds)
+--col-cyan: #00c9c8 Turquoise neon water/horizon glow
+--col-cyan-light: #0af0e4 Bright cyan highlight
+--col-coral: #ff4d6d Sunsetc pink / Lucia's accent
+--col-amber: #ffb347 Golden sunset warmth
+--col-cream: #fff8f0 Logo white / text highlights
+--col-muted: #7a9baa Muted blue-grey (secondary text)
+============================================================ */
+/* ============================================================
+CSS CUSTOM PROPERTIES (VARIABLES) — NEW THIS LESSON
+============================================================
+We define our color palette once here using --variable-name.
+To use a variable anywhere in CSS, write: var(--variable-name)
+Benefits:
+• Change a color in ONE place — updates everywhere
+• Makes your code easier to read and maintain
+• Great for themes (you could swap the whole palette!)
+============================================================ */
+:root {
+/* :root targets the <html> element — the top of the page.
+Variables defined here are available to ALL elements. */
+    --col-bg-deep: #0b1e2d;
+    --col-bg-mid: #112233;
+    --col-bg-light: rgba(17, 34, 51, 0.8);
+    --col-cyan: #00c9c8;
+    --col-cyan-light: #0af0e4;
+    --col-coral: #ff4d6d;
+    --col-redish: #FFB0C4;
+    --col-amber: #ffb347;
+    --col-cream: #fff8f0;
+    --col-muted: #7a9baa;
 }
 
-body,header, h1, section{
-    border-style: dotted;
-    border-color: turquoise;
-    border-width: 2px;
+/* ============================================================
+SECTION 1: SELECTORS (review from last class)
+============================================================
+We target HTML elements by:
+- Tag name: body { }
+- Class: .section-heading { }
+- ID: #about { }
+- Descendant: header h1 { } targets h1 INSIDE header only
+============================================================ */
+/* --- Page-wide defaults --- */
+body {
+    font-family: Georgia, serif;
+    color: var(--col-cream);
+    margin: 0;
+    line-height: 1.7;
 }
-h1{
-    /*long hand*/
-    padding-top:10px;
-    padding-bottom:10px;
-    padding-left:10px;
-    padding-right:10px;
-    /*short hand*/
-    padding:10px;
-    /*TRouBLe*/
-    padding: 5px 10px 13px 50px;
+
+/* ============================================================
+SECTION 2: THE BOX MODEL (NEW THIS LESSON)
+============================================================
+Every element is a box:
+■■■■■■■■■■■ margin ■■■■■■■■■■■
+■ ■■■■■■■■ border ■■■■■■■■ ■
+■ ■ ■■■■■ padding ■■■■■ ■ ■
+■ ■ ■ CONTENT ■ ■ ■
+■ ■ ■■■■■■■■■■■■■■■■■■■ ■ ■
+■ ■■■■■■■■■■■■■■■■■■■■■■■ ■
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+============================================================ */
+header {
+    padding: 30px 40px 20px;
+    text-align: center;
+    /* border-bottom with the cyan neon color */
+    border-bottom: 2px solid var(--col-cyan);
+}
+
+/* Descendant selector — h1 INSIDE header only */
+header h1 {
+    font-size: 3.5em;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--col-coral);
+    margin: 0 0 8px 0;
+}
+
+/* The tagline text (the <b> directly inside header) */
+header>b {
+    color: var(--col-amber);
+    letter-spacing: 2px;
+    font-size: 0.95em;
+}
+
+/* ============================================================
+SECTION 3: NAVIGATION STYLING
+============================================================ */
+nav {
+    margin-top: 20px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    /* display: flex turns the list into a horizontal row */
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+nav ul li a {
+    color: var(--col-cyan);
+    text-decoration: none;
+    font-size: 0.95em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 2px;
+    border: 1px solid var(--col-cyan-light);
     
-    /*this applies to all the four margins*/
-    margin: 5px;
+    /* transition: smooth animation when state changes */
+    transition: color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* ============================================================
+SECTION 4: PSEUDO-CLASSES (NEW THIS LESSON)
+============================================================
+A pseudo-class targets an element in a specific STATE.
+Written with a colon: element:state { }
+:hover — mouse is over the element
+:first-child — the first child inside its parent
+============================================================ */
+/* Neon cyan glow appears when hovering a nav link */
+nav ul li a:hover {
+    color: var(--col-bg-deep);
+    background-color: var(--col-cyan);
+    border-color: var(--col-cyan);
+}
+
+/* ============================================================
+SECTION 5: MAIN CONTENT
+============================================================ */
+main {
+    max-width: 960px;
+    /* margin: auto horizontally centres the element */
+    margin: 50px auto;
+    padding: 0 24px;
+}
+
+main section {
+    margin-bottom: 50px;
+    padding: 32px;
+    background-color: var(--col-bg-light);
+    border-radius: 4px;
+    border-left: 3px solid var(--col-coral);
+    transition: border-color 0.4s ease;
+}
+
+/* Hover state on sections — cyan accent replaces coral */
+main section:hover {
+    border-left-color: var(--col-cyan);
+}
+
+/* Class selector — targets elements with class="section-heading" */
+.section-heading {
+    color: var(--col-amber);
+    font-size: 1.6em;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 179, 71, 0.3);
+}
+
+main p {
+    color: var(--col-cream);
+    font-size: 1.05em;
+    line-height: 1.8;
+}
+
+/* Bold text picks up the coral color */
+main p b {
+    color: var(--col-coral);
+}
+
+/* Italic text picks up the cyan color */
+main p i {
+    color: var(--col-cyan);
+    font-style: italic;
+}
+
+/* ============================================================
+SECTION 6: LISTS
+============================================================ */
+h5 {
+    color: var(--col-cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    margin-bottom: 10px;
+}
+
+main ul,
+main ol {
+    padding-left: 24px;
+    line-height: 1.9;
+    color: var(--col-cream);
+}
+
+main li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+/* :first-child — the FIRST li in any list gets special styling */
+main li:first-child {
+    color: var(--col-amber);
+    font-weight: bold;
+}
+
+/* ::marker is a pseudo-ELEMENT (double colon) — targets the bullet */
+main ul li::marker {
+    color: var(--col-cyan);
+}
+
+main ol li::marker {
+    color: var(--col-coral);
+}
+
+/* ============================================================
+SECTION 7: CHARACTER ARTICLE CARDS
+============================================================ */
+article {
+    padding: 24px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border-top: 2px solid var(--col-coral);
+    transition: background 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* :hover — character card lights up on mouse-over */
+article:hover {
+    border-color: var(--col-cream);
+}
+
+article h4 {
+    color: var(--col-amber);
+    font-size: 1.3em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* ============================================================
+SECTION 8: IMAGE
+============================================================ */
+#logo img {
+    display: block;
+    max-width: 100%;
+    border-radius: 4px;
+    margin: 20px auto;
+   
+}
+
+/* ============================================================
+SECTION 9: FOOTER
+============================================================ */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--col-muted);
+    font-size: 0.85em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid rgba(0, 201, 200, 0.2);
+    margin: 0;
 }
